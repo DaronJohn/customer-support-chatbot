@@ -1,0 +1,17 @@
+Test Case Category,Test Input Example,Expected Bot Response / Behavior,Actual Outcome,Pass/Fail
+Core Functionality,How do I recover my password?,Bot replies with password recovery instructions (recover_password),I can help you recover your password. Please check your email for a reset link.,Pass 
+Core Functionality,I want to make a complaint about my order,Bot acknowledges complaint and offers support (complaint),"I'm sorry for the trouble. Please describe your issue, and I'll escalate it.",Pass
+Core Functionality,What payment methods do you accept?,Bot lists payment methods (check_payment_methods),"You can use credit card, debit card, or PayPal for payments.",Pass
+Core Functionality,When will my package arrive?,Bot mentions delivery period (delivery_period),"Delivery typically takes 3-5 business days.",Pass
+Core Functionality,Please cancel my order #1234,Bot confirms cancellation steps (cancel_order),I can help you cancel your order. Please confirm the order number.,Pass
+Core Functionality,Can you send me my invoice for order #5678,Bot provides invoice info (get_invoice),I'll fetch your invoice. Can you provide your order number?,Pass
+Edge Cases,,Warning shown: 'Please enter a message.',Please enter a message.,Pass
+Edge Cases,lkajsdf asdflkja,Bot returns out-of-scope fallback message,"I'm sorry, I didn't quite understand your request. Could you please rephrase or ask something else?",Pass
+Edge Cases,@#$%^&*(),Bot returns out-of-scope fallback message,"I'm sorry, I didn't quite understand your request. Could you please rephrase or ask something else?",Pass
+Edge Cases,(Long nonsense query...),Bot responds without crashing; reply is coherent or fallback,"Delivery typically takes 3-5 business days.",Pass
+Edge Cases,Check status of order {{order number}},Bot processes input normally without errors,Please provide your order number to track it.,Pass
+Out-of-Scope Handling,Tell me a joke.,"Bot responds with fallback: ""I'm sorry, I didn't quite understand...""",You can update your shipping address in your account settings.,Fail
+Out-of-Scope Handling,Blah blah blah,Bot responds with fallback,"I'm sorry, I didn't quite understand your request. Could you please rephrase or ask something else?",Pass
+UI & Interaction,Hi,Chat history shows all user + bot messages in correct order,"I'm sorry, I didn't quite understand your request. Could you please rephrase or ask something else?",Pass
+UI & Interaction,I want a refund,"Both user and bot bubbles appear, in sequence","To initiate a refund, please share your order number.",Pass
+UI & Interaction,Click Clear Chat button,"Chat history clears immediately, ready for new conversation",resets all the chat history,Pass
